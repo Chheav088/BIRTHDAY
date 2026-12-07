@@ -851,7 +851,8 @@ footer span {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: none;
         grid-auto-rows: 220px;
-        gap: 14px
+        column-gap: 10px;
+        row-gap: 12px
     }
 
     .photo-card {
@@ -894,7 +895,7 @@ footer span {
 
     .photo-card:nth-child(1),
     .photo-card:nth-child(2) {
-        height: 260px
+        height: 220px
     }
 
     .photo-card[style*="height: 673px"] {
