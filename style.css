@@ -848,39 +848,21 @@ footer span {
     }
 
     .gallery-grid {
-        grid-template-columns: 1fr;
-        grid-template-rows: none;
-        grid-auto-rows: 240px;
-        gap: 14px
-    }
-
-    .photo-card {
-        grid-column: 1;
-        grid-row: span 1;
-        height: 240px;
-        border-width: 6px;
-        border-radius: 12px;
-        animation: card-enter .55s cubic-bezier(.2,.7,.2,1) both
-    }
-
-    .photo-card:nth-child(3n + 2) { animation-delay: 70ms }
-    .photo-card:nth-child(3n) { animation-delay: 140ms }
-
-    @keyframes card-enter {
-        from { opacity: 0; transform: translateY(18px) scale(.985) }
-        to { opacity: 1; transform: translateY(0) scale(1) }
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: 180px 180px 180px;
+        gap: 9px
     }
 
     .photo-card.tall {
-        height: 320px
+        grid-row: span 2
     }
 
     .photo-card.wide {
-        height: 280px
+        grid-column: span 1
     }
 
     .photo-card[style*="height: 673px"] {
-        height: 320px !important
+        height: 180px !important
     }
 
     .letter-wrap {
@@ -933,8 +915,11 @@ footer span {
     }
 
     .gallery-grid {
-        grid-template-rows: none;
-        grid-auto-rows: 220px
+        grid-template-rows: 145px 145px 145px
+    }
+
+    .photo-card[style*="height: 673px"] {
+        height: 145px !important
     }
 
     .photo-card {
