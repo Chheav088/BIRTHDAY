@@ -864,7 +864,7 @@ footer span {
     .gallery-grid > .photo-card:nth-child(15),
     .gallery-grid > .photo-card:nth-child(16) {
         grid-column: 1 / -1;
-        height: 220px
+        height: 420px
     }
 
     .photo-card[style*="height: 673px"] {
@@ -927,7 +927,7 @@ footer span {
     .gallery-grid > .photo-card:nth-child(15),
     .gallery-grid > .photo-card:nth-child(16),
     .photo-card[style*="height: 673px"] {
-        height: 220px !important
+        height: 420px !important
     }
 
     .photo-card {
