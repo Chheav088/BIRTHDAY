@@ -861,6 +861,12 @@ footer span {
         grid-column: span 1
     }
 
+    .gallery-grid > .photo-card:nth-child(15),
+    .gallery-grid > .photo-card:nth-child(16) {
+        grid-column: 1 / -1;
+        height: 220px
+    }
+
     .photo-card[style*="height: 673px"] {
         height: 180px !important
     }
@@ -918,8 +924,10 @@ footer span {
         grid-template-rows: 145px 145px 145px
     }
 
+    .gallery-grid > .photo-card:nth-child(15),
+    .gallery-grid > .photo-card:nth-child(16),
     .photo-card[style*="height: 673px"] {
-        height: 145px !important
+        height: 220px !important
     }
 
     .photo-card {
