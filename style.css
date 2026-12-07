@@ -848,7 +848,7 @@ footer span {
     }
 
     .gallery-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: none;
         grid-auto-rows: 220px;
         gap: 14px
@@ -883,16 +883,22 @@ footer span {
         height: 220px
     }
 
-    .photo-card.tall {
-        height: 320px
+    .photo-card:nth-child(3),
+    .photo-card:nth-child(6),
+    .photo-card:nth-child(9),
+    .photo-card:nth-child(12),
+    .photo-card:nth-child(n + 13) {
+        grid-column: 1 / -1;
+        height: 280px
     }
 
-    .photo-card:nth-child(5n) {
+    .photo-card:nth-child(1),
+    .photo-card:nth-child(2) {
         height: 260px
     }
 
     .photo-card[style*="height: 673px"] {
-        height: 220px !important
+        height: 280px !important
     }
 
     .letter-wrap {
