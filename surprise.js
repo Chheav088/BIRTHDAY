@@ -104,7 +104,13 @@ const largePhoto = document.getElementById("lightbox-image");
 if (lightbox && largePhoto) {
   document.querySelectorAll(".photo-card").forEach(card => {
     const img = card.querySelector("img");
-    img.addEventListener("error", () => { img.style.display = "none"; card.querySelector(".placeholder").style.display = "grid"; });
+    if (!img) return;
+
+    const placeholder = card.querySelector(".placeholder");
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+      if (placeholder) placeholder.style.display = "grid";
+    });
     card.addEventListener("click", () => {
       if (!img.complete || img.naturalWidth === 0) return;
       largePhoto.src = img.src;
