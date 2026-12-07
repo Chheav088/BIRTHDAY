@@ -1,1 +1,0 @@
-Add memory-1.jpg, memory-2.jpg, memory-3.jpg and memory-4.jpg here. Until then, the website shows decorative placeholders.\n
