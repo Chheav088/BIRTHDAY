@@ -815,17 +815,20 @@ footer span {
     }
 
     .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 180px 180px 180px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: 180px;
         gap: 9px
     }
 
-    .photo-card.tall {
-        grid-row: span 2
+    .photo-card.tall,
+    .photo-card.wide {
+        grid-row: span 1;
+        grid-column: span 1
     }
 
-    .photo-card.wide {
-        grid-column: span 1
+    .photo-card[style*="height: 673px"] {
+        height: 180px !important
     }
 
     .letter-wrap {
@@ -869,7 +872,8 @@ footer span {
     }
 
     .gallery-grid {
-        grid-template-rows: 145px 145px 145px
+        grid-template-rows: none;
+        grid-auto-rows: 145px
     }
 
     .photo-card {
