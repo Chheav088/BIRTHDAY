@@ -434,19 +434,52 @@ footer span {
     border: 8px solid white;
     background: #f5e3e9;
     box-shadow: 0 8px 22px #8d65751a;
-    text-align: center
+    text-align: center;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: transform .35s ease, box-shadow .35s ease
 }
 
-.photo-card img {
+.photo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, #ffffff20, transparent 45%, #2d16201a);
+    opacity: .7;
+    transition: opacity .35s ease
+}
+
+.photo-card img,
+.photo-card video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform .4s
+    transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .35s ease
 }
 
-.photo-card:hover img {
-    transform: scale(1.06)
+.photo-card video {
+    object-position: center
+}
+
+.photo-card:hover,
+.photo-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px #8d657536
+}
+
+.photo-card:hover::after,
+.photo-card:focus-visible::after {
+    opacity: 1
+}
+
+.photo-card:hover img,
+.photo-card:hover video,
+.photo-card:focus-visible img,
+.photo-card:focus-visible video {
+    transform: scale(1.055);
+    filter: brightness(1.04) saturate(1.05)
 }
 
 .photo-card.tall {
@@ -818,7 +851,29 @@ footer span {
         grid-template-columns: 1fr;
         grid-template-rows: none;
         grid-auto-rows: 220px;
-        gap: 12px
+        gap: 14px
+    }
+
+    .photo-card {
+        border-width: 6px;
+        border-radius: 12px;
+        animation: card-enter .55s cubic-bezier(.2,.7,.2,1) both
+    }
+
+    .photo-card:nth-child(3n + 2) { animation-delay: 70ms }
+    .photo-card:nth-child(3n) { animation-delay: 140ms }
+
+    @keyframes card-enter {
+        from { opacity: 0; transform: translateY(18px) scale(.985) }
+        to { opacity: 1; transform: translateY(0) scale(1) }
+    }
+
+    .photo-card:nth-child(even) {
+        transform-origin: right
+    }
+
+    .photo-card:nth-child(odd) {
+        transform-origin: left
     }
 
     .photo-card.tall,
@@ -830,6 +885,10 @@ footer span {
 
     .photo-card.tall {
         height: 320px
+    }
+
+    .photo-card:nth-child(5n) {
+        height: 260px
     }
 
     .photo-card[style*="height: 673px"] {
@@ -846,6 +905,15 @@ footer span {
 
     .letter-paper h2 {
         font-size: 2rem
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .photo-card,
+    .photo-card img,
+    .photo-card video {
+        animation: none;
+        transition: none
     }
 }
 
